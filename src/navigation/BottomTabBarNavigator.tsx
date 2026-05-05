@@ -82,14 +82,12 @@ export const BottomTabBarNavigator: React.FC = () => {
 
 const styles = StyleSheet.create(theme => ({
   tabBarItemStyle: {
-    height: 42,
-    marginTop: 10,
+    paddingVertical: 0,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'column',
   },
   tabBarBadgeStyle: {
-    top: -8,
     fontSize: 10,
     justifyContent: 'center',
     alignItems: 'center',

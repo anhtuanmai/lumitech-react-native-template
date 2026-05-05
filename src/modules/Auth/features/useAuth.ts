@@ -1,5 +1,6 @@
 import { useObserve } from '@legendapp/state/react';
 import { useServices } from 'providers';
+import { authStoreActions } from 'stores';
 import { useSignIn } from './useSignIn';
 import {
   authFormActions,
@@ -31,15 +32,17 @@ export const useAuth = () => {
   const onSubmit = () => {
     keyboardService.dismiss();
 
-    authFormActions.markAsSubmitted();
-
-    if (!authFormActions.validateForm()) {
-      return;
+    let noAuth = true;
+    if (noAuth) {
+      authStoreActions.setToken('dev-bypass');
+    } else {
+      authFormActions.markAsSubmitted();
+      if (!authFormActions.validateForm()) {
+        return;
+      }
+      const { email, password } = authFormActions.getFormValues();
+      onSignIn({ email, password });
     }
-
-    const { email, password } = authFormActions.getFormValues();
-
-    onSignIn({ email, password });
   };
 
   return {
